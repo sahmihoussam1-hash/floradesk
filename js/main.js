@@ -2,7 +2,11 @@ async function startApp() {
     message.textContent = "Chargement des plantes...";
 
     try {
-        plants = await loadPlants();
+        const loadedPlants = await loadPlants();
+        // on garde uniquement les plants avec une quantite >0
+        plants = loadedPlants.filter(function (plants) {
+            return Number(plants.quantity) > 0;
+        });
         displayPlants(plants);
         displayKpis();
     } catch (error) {
