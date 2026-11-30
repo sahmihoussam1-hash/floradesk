@@ -53,20 +53,31 @@
         <select id="category" aria-describedby="category-error">
           <option value="">Choisir</option>
           <option>Aromatique</option>
+          <option>Plante d'intérieur</option>
           <option>Arbre fruitier</option>
           <option>Succulente</option>
-          <option>Plante d'intérieur</option>
+          <option>Plante ornementale</option>
         </select>
         <small id="category-error" aria-live="polite"></small>
 
-        <label for="exposure">Exposition</label>
-        <select id="exposure" aria-describedby="exposure-error">
+        <label for="exposition">Exposition</label>
+        <select id="exposition" aria-describedby="exposition-error">
           <option value="">Choisir</option>
-          <option>Soleil</option>
+          <option>Plein soleil</option>
           <option>Mi-ombre</option>
           <option>Ombre</option>
+          <option>Lumière indirecte</option>
         </select>
-        <small id="exposure-error" aria-live="polite"></small>
+        <small id="exposition-error" aria-live="polite"></small>
+
+        <label for="watering">Arrosage</label>
+        <select id="watering" aria-describedby="watering-error">
+          <option value="">Choisir</option>
+          <option>Faible</option>
+          <option>Modéré</option>
+          <option>Fréquent</option>
+        </select>
+        <small id="watering-error" aria-live="polite"></small>
 
         <label for="quantity">Quantité</label>
         <input type="text" id="quantity" inputmode="numeric" aria-describedby="quantity-error">
@@ -95,9 +106,10 @@
       <select id="filter">
         <option value="">Toutes</option>
         <option>Aromatique</option>
+        <option>Plante d'intérieur</option>
         <option>Arbre fruitier</option>
         <option>Succulente</option>
-        <option>Plante d'intérieur</option>
+        <option>Plante ornementale</option>
       </select>
 
       <label for="sort">Trier par</label>
