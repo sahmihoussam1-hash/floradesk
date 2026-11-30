@@ -1,0 +1,8 @@
+[
+  { "id": "1", "name": "Menthe", "scientificName": "Mentha spicata", "category": "Aromatique", "exposure": "Mi-ombre", "quantity": 25, "price": 12, "image": "" },
+  { "id": "2", "name": "Basilic", "scientificName": "Ocimum basilicum", "category": "Aromatique", "exposure": "Soleil", "quantity": 4, "price": 15, "image": "" },
+  { "id": "3", "name": "Citronnier", "scientificName": "Citrus limon", "category": "Arbre fruitier", "exposure": "Soleil", "quantity": 10, "price": 150, "image": "" },
+  { "id": "4", "name": "Olivier", "scientificName": "Olea europaea", "category": "Arbre fruitier", "exposure": "Soleil", "quantity": 3, "price": 200, "image": "" },
+  { "id": "5", "name": "Aloe vera", "scientificName": "Aloe vera", "category": "Succulente", "exposure": "Soleil", "quantity": 18, "price": 35, "image": "" },
+  { "id": "6", "name": "Pothos", "scientificName": "Epipremnum aureum", "category": "Plante d'intérieur", "exposure": "Ombre", "quantity": 5, "price": 45, "image": "" }
+]
