@@ -1,41 +1,122 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FloraDesk</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloraDesk</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <h1>FloraDesk</h1>
-        <nav aria-label="navigation-principale">
-            <a href="#dashboard">Tableau de Bord</a>
-            <a href="#weather">Météo</a>
-        </nav>
-    </header>
-    
-    <main>
-        <section id="dashboard">
-            <h2>tableau de bord</h2>
-            <p>Références : <strong id="total-references">0</strong></p>
-            <p>Quantité totale : <strong id="total-quantity"></strong>0</p>
-            <p>Valeur du Stock : <strong id="total-value">0 DH</strong></p>
-        </section>
 
-        <section id="weather">
-            <h2>Météo de la pépinière</h2>
-            <form id="weather-form">
-                <label for="city">Ville</label>
-                <input type="text" id="city" placeholder="Ex: Nador">
-                <button type="submit">Chercher</button>
-            </form>
-            <div id="weather-result" aria-live="polite"></div>
-        </section>
-    <!-- // part 2 (formulaire et liste des plants ) -->
-    </main>
-    <footer>
-        <p>Flora-desk - Gestion de pépinière</p>
-    </footer>
+  <header>
+    <h1>FloraDesk</h1>
+    <nav aria-label="Navigation principale">
+      <a href="#dashboard">Tableau de bord</a>
+      <a href="#weather">Météo</a>
+      <a href="#form-section">Ajouter</a>
+      <a href="#inventory">Inventaire</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Tableau de bord -->
+    <section id="dashboard">
+      <h2>Tableau de bord</h2>
+      <p>Références : <strong id="total-references">0</strong></p>
+      <p>Quantité totale : <strong id="total-quantity">0</strong></p>
+      <p>Valeur du stock : <strong id="total-value">0 DH</strong></p>
+    </section>
+
+    <!-- Météo -->
+    <section id="weather">
+      <h2>Météo de la pépinière</h2>
+      <form id="weather-form">
+        <label for="city">Ville</label>
+        <input type="text" id="city" placeholder="Ex. : Agadir">
+        <button type="submit">Chercher</button>
+      </form>
+      <div id="weather-result" aria-live="polite"></div>
+    </section>
+
+    <!-- Formulaire des plantes -->
+    <section id="form-section">
+      <h2>Ajouter une plante</h2>
+      <form id="plant-form" novalidate>
+        <label for="name">Nom</label>
+        <input type="text" id="name" aria-describedby="name-error">
+        <small id="name-error" aria-live="polite"></small>
+
+        <label for="scientific-name">Nom scientifique (facultatif)</label>
+        <input type="text" id="scientific-name">
+
+        <label for="category">Catégorie</label>
+        <select id="category" aria-describedby="category-error">
+          <option value="">Choisir</option>
+          <option>Aromatique</option>
+          <option>Arbre fruitier</option>
+          <option>Succulente</option>
+          <option>Plante d'intérieur</option>
+        </select>
+        <small id="category-error" aria-live="polite"></small>
+
+        <label for="exposure">Exposition</label>
+        <select id="exposure" aria-describedby="exposure-error">
+          <option value="">Choisir</option>
+          <option>Soleil</option>
+          <option>Mi-ombre</option>
+          <option>Ombre</option>
+        </select>
+        <small id="exposure-error" aria-live="polite"></small>
+
+        <label for="quantity">Quantité</label>
+        <input type="text" id="quantity" inputmode="numeric" aria-describedby="quantity-error">
+        <small id="quantity-error" aria-live="polite"></small>
+
+        <label for="price">Prix unitaire (DH)</label>
+        <input type="text" id="price" inputmode="decimal" aria-describedby="price-error">
+        <small id="price-error" aria-live="polite"></small>
+
+        <label for="image">URL de l'image (facultative)</label>
+        <input type="text" id="image" aria-describedby="image-error">
+        <small id="image-error" aria-live="polite"></small>
+
+        <button type="submit">Enregistrer</button>
+      </form>
+    </section>
+
+    <!-- Inventaire -->
+    <section id="inventory">
+      <h2>Inventaire</h2>
+
+      <label for="search">Rechercher</label>
+      <input type="search" id="search">
+
+      <label for="filter">Catégorie</label>
+      <select id="filter">
+        <option value="">Toutes</option>
+        <option>Aromatique</option>
+        <option>Arbre fruitier</option>
+        <option>Succulente</option>
+        <option>Plante d'intérieur</option>
+      </select>
+
+      <label for="sort">Trier par</label>
+      <select id="sort">
+        <option value="name-asc">Nom A-Z</option>
+        <option value="name-desc">Nom Z-A</option>
+        <option value="price-asc">Prix croissant</option>
+        <option value="price-desc">Prix décroissant</option>
+        <option value="quantity-asc">Quantité croissante</option>
+      </select>
+
+      <p id="message" aria-live="polite"></p>
+      <div id="plant-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>FloraDesk - Gestion de pépinière</p>
+  </footer>
+
 </body>
 </html>
