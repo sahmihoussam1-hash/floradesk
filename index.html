@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>FloraDesk</h1>
+        <nav aria-label="navigation-principale">
+            <a href="#dashboard">Tableau de Bord</a>
+            <a href="#weather">Météo</a>
+        </nav>
+    </header>
+    
+    <main>
+        <section id="dashboard">
+            <h2>tableau de bord</h2>
+            <p>Références : <strong id="total-references">0</strong></p>
+            <p>Quantité totale : <strong id="total-quantity"></strong>0</p>
+            <p>Valeur du Stock : <strong id="total-value">0 DH</strong></p>
+        </section>
+
+        <section id="weather">
+            <h2>Météo de la pépinière</h2>
+            <form id="weather-form">
+                <label for="city">Ville</label>
+                <input type="text" id="city" placeholder="Ex: Nador">
+                <button type="submit">Chercher</button>
+            </form>
+            <div id="weather-result" aria-live="polite"></div>
+        </section>
+    <!-- // part 2 (formulaire et liste des plants ) -->
+    </main>
+    <footer>
+        <p>Flora-desk - Gestion de pépinière</p>
+    </footer>
+</body>
+</html>
