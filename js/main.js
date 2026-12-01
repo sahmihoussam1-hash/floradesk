@@ -3,7 +3,7 @@ async function startApp() {
 
     try {
         const loadedPlants = await loadPlants();
-        // on garde uniquement les plants avec une quantite >0
+        // ici bach f le stock totale manhsbch les plantes avec une quantite = 0 
         plants = loadedPlants.filter(function (plants) {
             return Number(plants.quantity) > 0;
         });

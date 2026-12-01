@@ -2,14 +2,11 @@
     const plantlist = document.querySelector("#plant-list");
     const message = document.querySelector("#message");
 
-    // cree un element avec son texte 
   function creatElement(tag, text){
     const element = document.createElement(tag);
     element.textContent = text;
     return element;
   }
-
-  // creer la carte d une plante 
   function createCard(plant) {
     const card = document.createElement("article");
     card.className = "plant-card";
@@ -35,19 +32,19 @@
         badge.className =  "badge";
         card.append(badge);
     }
-    const editButton = creatElement("Button","Modifier"); // creer la button
-    editButton.type ="Button"; // button simple
-    editButton.addEventListener("click", function(){ // au clic
-        startEdit(plant.id); // on modifie cette plante
+    const editButton = creatElement("Button","Modifier"); 
+    editButton.type ="Button"; 
+    editButton.addEventListener("click", function(){ 
+        startEdit(plant.id); 
     });
-    card.append(editButton); // pose le button sur la carte
+    card.append(editButton); 
 
-    const deleteButton = creatElement("Button","Delete"); // creer la button 
-    deleteButton.type = "Button"; // button simple
-    deleteButton.addEventListener("click", function(){   // au clic 
-        deletePlant(plant.id);   // en supprime cette plante 
+    const deleteButton = creatElement("Button","Delete"); 
+    deleteButton.type = "Button"; 
+    deleteButton.addEventListener("click", function(){  
+        deletePlant(plant.id); 
     });
-    card.append(deleteButton); // pose le button sur la carte 
+    card.append(deleteButton); 
 
     return card;
   }
@@ -59,7 +56,6 @@
     plantlist.append(createCard(plant));
   });
 }
-
 function displayKpis() {
   document.querySelector("#total-references").textContent = plants.length;
   document.querySelector("#total-quantity").textContent = getTotalQuantity();

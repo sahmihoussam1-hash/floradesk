@@ -1,21 +1,21 @@
 const plantForm = document.querySelector("#plant-form");
 const fieldIds = ["name", "category", "exposition", "watering", "quantity", "price", "image"];
 
-let editingIds = null; // null,on ajoute si non id de la plante modifier 
+let editingIds = null; 
 function startEdit(id) {
-    const plant = plants.find(function (p){  // cherche la plante
-    return p.id === id; // celui qui a le meme id
+    const plant = plants.find(function (p){  
+    return p.id === id; 
     }); //
-    fieldIds.forEach(function (field) { // pour chaque champ
-        document.querySelector("#" + field).value = plant[field]; // on le remplit
-        validateField(field);                 // efface les anciennnes erreurs 
+    fieldIds.forEach(function (field) { 
+        document.querySelector("#" + field).value = plant[field]; 
+        validateField(field);                 
         });
 
         document.querySelector("#scientific-name").value = plant.scientificName;
 
-        editingIds = id; // on retient la plante 
-          document.querySelector("#name").focus({ preventScroll: true }); // curseur sur le nom, sans sauter
-          document.querySelector("#form-section").scrollIntoView();       // la page va au formulaire
+        editingIds = id; 
+          document.querySelector("#name").focus({ preventScroll: true }); 
+          document.querySelector("#form-section").scrollIntoView();      
     }
 
 function getValue(id) {
@@ -52,7 +52,7 @@ function validateField(id) {
 
 function readPlant() {
   return {
-    id: editingIds || crypto.randomUUID(), // garde l'ancien id, sinon en crée un
+    id: editingIds || crypto.randomUUID(), 
     name: getValue("name"),
     scientificName: getValue("scientific-name"),
     category: getValue("category"),
@@ -72,14 +72,14 @@ plantForm.addEventListener("submit", function (event) {
     return;
   }
 
- const newPlant = readPlant();        // lit le formulaire 
- if (editingIds === null) {           // ajout
+ const newPlant = readPlant();       
+ if (editingIds === null) {           
     plants.unshift(newPlant);
     } else {
-        plants = plants.map(function (p){ // parcourt la liste 
-            return p.id === editingIds ? newPlant : p;   // remplace la bonne plante 
+        plants = plants.map(function (p){ 
+            return p.id === editingIds ? newPlant : p;   
         });
-        editingIds = null;                 // fin de la modification
+        editingIds = null;                 
     }
     displayPlants(plants);
     displayKpis();
@@ -93,18 +93,18 @@ fieldIds.forEach(function (id) {
 });
 
 function deletePlant(id){
-    const confirmed = confirm("Voulez-vous vraiment supprimer cette plante ?"); // true or false 
-    if (!confirmed) {  // l'utilisateur a annule 
-        return;        // on s'arrete 
+    const confirmed = confirm("Voulez-vous vraiment supprimer cette plante ?"); 
+    if (!confirmed) {  
+        return;       
     }
-    plants = plants.filter(function (p) {    // nouvelle liste 
-        return p.id !== id;     // avec toute les autres plantes 
+    plants = plants.filter(function (p) {    
+        return p.id !== id;      
     });
 
-    if (editingIds === id) {   // on supprime la plante en cours de modification
+    if (editingIds === id) {  
         editingIds = null;
         plantForm.reset();
     }
-    displayPlants(plants);    // redessiner les cartes
-    displayKpis();            // recalcule les chiffres 
+    displayPlants(plants);   
+    displayKpis();            
 }
