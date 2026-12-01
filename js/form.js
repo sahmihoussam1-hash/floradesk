@@ -1,6 +1,23 @@
 const plantForm = document.querySelector("#plant-form");
 const fieldIds = ["name", "category", "exposition", "watering", "quantity", "price", "image"];
 
+let editingIds = null; // null,on ajoute si non id de la plante modifier 
+function startEdit(id) {
+    const plant = plants.find(function (p){  // cherche la plante
+    return p.id === id; // celui qui a le meme id
+    }); //
+    fieldIds.forEach(function (field) { // pour chaque champ
+        document.querySelector("#" + field).value = plant[field]; // on le remplit
+        validateField(field);                 // efface les anciennnes erreurs 
+        });
+
+        document.querySelector("#scientific-name").value = plant.scientificName;
+
+        editingIds = id; // on retient la plante 
+          document.querySelector("#name").focus({ preventScroll: true }); // curseur sur le nom, sans sauter
+          document.querySelector("#form-section").scrollIntoView();       // la page va au formulaire
+    }
+
 function getValue(id) {
   return document.querySelector("#" + id).value.trim();
 }
@@ -35,7 +52,7 @@ function validateField(id) {
 
 function readPlant() {
   return {
-    id: crypto.randomUUID(),
+    id: editingIds || crypto.randomUUID(), // garde l'ancien id, sinon en crée un
     name: getValue("name"),
     scientificName: getValue("scientific-name"),
     category: getValue("category"),
@@ -55,10 +72,18 @@ plantForm.addEventListener("submit", function (event) {
     return;
   }
 
-  plants.unshift(readPlant());
-  displayPlants(plants);
-  displayKpis();
-  plantForm.reset();
+ const newPlant = readPlant();        // lit le formulaire 
+ if (editingIds === null) {           // ajout
+    plants.unshift(newPlant);
+    } else {
+        plants = plants.map(function (p){ // parcourt la liste 
+            return p.id === editingIds ? newPlant : p;   // remplace la bonne plante 
+        });
+        editingIds = null;                 // fin de la modification
+    }
+    displayPlants(plants);
+    displayKpis();
+    plantForm.reset();
 });
 
 fieldIds.forEach(function (id) {

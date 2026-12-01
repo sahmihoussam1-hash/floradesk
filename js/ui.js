@@ -35,6 +35,12 @@
         badge.className =  "badge";
         card.append(badge);
     }
+    const editButton = creatElement("Button","Modifier"); // creer la button
+    editButton.type ="Button"; // button simple
+    editButton.addEventListener("click", function(){ // au clic
+        startEdit(plant.id); // on modifie cette plante
+    });
+    card.append(editButton); // pose le button sur la carte
     return card;
   }
   function displayPlants(list) {
