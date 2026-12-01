@@ -91,3 +91,20 @@ fieldIds.forEach(function (id) {
     validateField(id);
   });
 });
+
+function deletePlant(id){
+    const confirmed = confirm("Voulez-vous vraiment supprimer cette plante ?"); // true or false 
+    if (!confirmed) {  // l'utilisateur a annule 
+        return;        // on s'arrete 
+    }
+    plants = plants.filter(function (p) {    // nouvelle liste 
+        return p.id !== id;     // avec toute les autres plantes 
+    });
+
+    if (editingIds === id) {   // on supprime la plante en cours de modification
+        editingIds = null;
+        plantForm.reset();
+    }
+    displayPlants(plants);    // redessiner les cartes
+    displayKpis();            // recalcule les chiffres 
+}

@@ -41,6 +41,14 @@
         startEdit(plant.id); // on modifie cette plante
     });
     card.append(editButton); // pose le button sur la carte
+
+    const deleteButton = creatElement("Button","Delete"); // creer la button 
+    deleteButton.type = "Button"; // button simple
+    deleteButton.addEventListener("click", function(){   // au clic 
+        deletePlant(plant.id);   // en supprime cette plante 
+    });
+    card.append(deleteButton); // pose le button sur la carte 
+
     return card;
   }
   function displayPlants(list) {
