@@ -81,7 +81,7 @@ plantForm.addEventListener("submit", function (event) {
         });
         editingIds = null;                 
     }
-    displayPlants(plants);
+    refreshList();
     displayKpis();
     plantForm.reset();
 });
@@ -105,6 +105,6 @@ function deletePlant(id){
         editingIds = null;
         plantForm.reset();
     }
-    displayPlants(plants);   
+    refreshList();   
     displayKpis();            
 }

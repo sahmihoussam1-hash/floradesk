@@ -65,3 +65,18 @@ function displayKpis() {
   document.querySelector("#total-quantity").textContent = getTotalQuantity();
   document.querySelector("#total-value").textContent = getTotalValue() + " DH";
 }
+function refreshList() {
+  const visible = getVisiblePlants(
+    document.querySelector("#search").value.trim().toLowerCase(),
+    document.querySelector("#filter").value,
+    document.querySelector("#sort").value
+  );
+
+  displayPlants(visible);
+
+  if (visible.length === 0) {
+    message.textContent = plants.length === 0
+      ? "L'inventaire est vide. Ajoutez une plante."
+      : "Aucune plante ne correspond à votre recherche.";
+  }
+}
