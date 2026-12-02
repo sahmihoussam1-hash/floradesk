@@ -1,23 +1,27 @@
 
     const plantlist = document.querySelector("#plant-list");
     const message = document.querySelector("#message");
+    const DEFAULT_IMAGE = "assets/defaultPlante.jpg";
 
-  function creatElement(tag, text){
+    function creatElement(tag, text){
     const element = document.createElement(tag);
     element.textContent = text;
     return element;
   }
-  function createCard(plant) {
+    function createCard(plant) {
     const card = document.createElement("article");
     card.className = "plant-card";
 
-    if (plant.image) {
+    // if (plant.image) {
         const image = document.createElement("img");
-        image.src = plant.image;
+        image.src = plant.image || DEFAULT_IMAGE;
         image.alt = plant.name;
         image.loading = "lazy";
+        image.addEventListener("error", function () {
+          image.src = DEFAULT_IMAGE;
+        }, { once : true});
         card.append(image);
-    }
+    // }
     card.append( 
         creatElement("h3", plant.name),
         creatElement("p", plant.scientificName),
