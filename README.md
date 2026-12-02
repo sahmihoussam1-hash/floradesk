@@ -12,13 +12,14 @@ Application web de gestion de l'inventaire d'une pépinière, réalisée en HTML
 - Ajout d'une plante avec validation par Regex
 - Modification d'une plante
 - Suppression avec confirmation
-- Interface responsive en vert forêt et crème
+- Recherche par nom commun et scientifique.
+- Filtre par catégorie.
+- Trier par nom (A-Z et Z-A),par prix et par quantité.
+- Messages adaptés quand l'inventaire est vide ou qu'aucune plante ne correspond.
+- Interface responsive en vert forêt et crème.
 
 ## Fonctionnalités à venir
 
-- [ ] Recherche par nom commun ou scientifique
-- [ ] Filtre par catégorie
-- [ ] Tri par nom, prix et quantité
 - [ ] Météo par ville avec Open-Meteo (chargement et erreurs)
 - [ ] Messages adaptés (inventaire vide, aucun résultat, erreur météo)
 - [ ] Tests du scénario commun (responsive, clavier, formulaire)
