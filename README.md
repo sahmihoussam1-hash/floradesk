@@ -15,13 +15,12 @@ Application web de gestion de l'inventaire d'une pépinière, réalisée en HTML
 - Recherche par nom commun et scientifique.
 - Filtre par catégorie.
 - Trier par nom (A-Z et Z-A),par prix et par quantité.
-- Messages adaptés quand l'inventaire est vide ou qu'aucune plante ne correspond.
+- Messages adaptés:chargement, inventaire vide, aucune résultat, ville introuvable, réseau coupé.
+- Météo par ville avec Open-Meteo, température, vent, précipitation et conseil  d'entretien.
 - Interface responsive en vert forêt et crème.
 
 ## Fonctionnalités à venir
 
-- [ ] Météo par ville avec Open-Meteo (chargement et erreurs)
-- [ ] Messages adaptés (inventaire vide, aucun résultat, erreur météo)
 - [ ] Tests du scénario commun (responsive, clavier, formulaire)
 - [ ] Captures d'écran dans ce README
 
@@ -42,14 +41,16 @@ Application web de gestion de l'inventaire d'une pépinière, réalisée en HTML
 ```
 floradesk/
 ├── index.html
+├── assets/defaultPlante.jpg
 ├── css/style.css
 ├── data/plants.json
 ├── js/
-│   ├── data.js   : données et calculs
-│   ├── api.js    : chargement du JSON
-│   ├── ui.js     : affichage des cartes et des indicateurs
-│   ├── form.js   : ajout, modification, suppression
-│   └── main.js   : démarrage de l'application
+│   ├── data.js     : données, calculs, recherche, filtre et tri
+│   ├── api.js      : chargement du JSON
+│   ├── ui.js       : affichage des cartes et des indicateurs
+│   ├── form.js     : ajout, modification, suppression
+│   ├── weather.js  : météo par ville
+│   └── main.js     : démarrage de l'application
 └── README.md
 ```
 
@@ -59,4 +60,4 @@ floradesk/
 2. Ouvrir le dossier dans VS Code.
 3. Clic droit sur `index.html`, puis **Open with Live Server**.
 
-Sans `localStorage`, les ajouts, modifications et suppressions sont perdus après actualisation.
+Une connexion Internet est nécessaire pour la météo. Sans `localStorage`, les ajouts, modifications et suppressions sont perdus après actualisation.
