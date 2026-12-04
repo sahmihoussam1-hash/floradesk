@@ -12,7 +12,7 @@
     const card = document.createElement("article");
     card.className = "plant-card";
 
-    // if (plant.image) {
+
         const image = document.createElement("img");
         image.src = plant.image || DEFAULT_IMAGE;
         image.alt = plant.name;
@@ -21,7 +21,7 @@
           image.src = DEFAULT_IMAGE;
         }, { once : true});
         card.append(image);
-    // }
+ 
     card.append( 
         creatElement("h3", plant.name),
         creatElement("p", plant.scientificName),

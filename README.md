@@ -54,6 +54,20 @@ floradesk/
 └── README.md
 ```
 
+
+## Captures d'écran
+
+### Vue principale
+![Vue principale](assets/capture d'ecran(vue principale).png)
+### Formulaire d'ajout
+![Formulaire d'ajout](assets/formulaire d'ajout.png)
+### Recherche, filtrage et tri
+  ![Recherche filtrage et tri](assets/recherche-filtrage-tri.png)
+### Vue mobile (Responsive)
+  ![Vue mobile](assets/responsive(vue mobile).png)
+### Modification et suppression (CRUD)
+  ![Modification et suppression](assets/modification et suppression.png)
+
 ## Lancer le projet
 
 1. Cloner le dépôt avec `git clone`, suivi du lien du dépôt.
