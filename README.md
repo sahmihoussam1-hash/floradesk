@@ -19,10 +19,6 @@ Application web de gestion de l'inventaire d'une pépinière, réalisée en HTML
 - Météo par ville avec Open-Meteo, température, vent, précipitation et conseil  d'entretien.
 - Interface responsive en vert forêt et crème.
 
-## Fonctionnalités à venir
-
-- [ ] Tests du scénario commun (responsive, clavier, formulaire)
-- [ ] Captures d'écran dans ce README
 
 ### Bonus
 
