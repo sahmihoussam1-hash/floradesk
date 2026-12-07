@@ -2,7 +2,7 @@
 
 Application web de gestion de l'inventaire d'une pépinière, réalisée en HTML, CSS et JavaScript Vanilla.
 
-> Projet en cours de développement.
+> Projet toujours en cours de développement.
 
 ## Fonctionnalités réalisées
 
