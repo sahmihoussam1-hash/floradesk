@@ -73,7 +73,7 @@ small { color: #b3261e; }
 
 [aria-invalid="true"] { border-color: #b3261e; }
 
-/* Cartes (créées plus tard par JavaScript) */
+
 #plant-list {
   display: grid;
   grid-template-columns: 1fr;
@@ -101,25 +101,25 @@ small { color: #b3261e; }
   border-radius: 6px;
 }
 
-/* Tablette */
+
 @media (min-width: 768px) {
   main { grid-template-columns: 1fr 1fr; }
   #dashboard, #inventory { grid-column: 1 / -1; }
   #plant-list { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Ordinateur */
+
 @media (min-width: 1440px) {
   #plant-list { grid-template-columns: repeat(3, 1fr); }
 }
-/* Header qui reste en haut */
+
 header {
   position: sticky;
   top: 0;
   z-index: 10;
 }
 
-/* Évite que le header cache les titres quand on clique sur le menu */
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 150px;
