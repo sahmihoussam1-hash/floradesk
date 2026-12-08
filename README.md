@@ -54,15 +54,22 @@ floradesk/
 ## Captures d'écran
 
 ### Vue principale
-![Vue principale](assets/capture d'ecran(vue principale).png)
+![Vue principale](assets/vue-principale.png)
+
 ### Formulaire d'ajout
-![Formulaire d'ajout](assets/formulaire d'ajout.png)
+![Formulaire d'ajout](assets/formulaire-ajout.png)
+
 ### Recherche, filtrage et tri
-  ![Recherche filtrage et tri](assets/recherche-filtrage-tri.png)
-### Vue mobile (Responsive)
-  ![Vue mobile](assets/responsive(vue mobile).png)
-### Modification et suppression (CRUD)
-  ![Modification et suppression](assets/modification et suppression.png)
+![Recherche, filtrage et tri](assets/recherche-filtrage-tri.png)
+
+### Modification et suppression
+![Modification et suppression](assets/modification-suppression.png)
+
+### Météo et conseils d'entretien
+![Météo et conseils d'entretien](assets/meteo-entretien.png)
+
+### Responsive / Mobile
+![Responsive / Mobile](assets/responsive-mobile.png)
 
 ## Lancer le projet
 
